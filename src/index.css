@@ -35,7 +35,7 @@ input {
 /* Layout */
 
 .app {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 1rem;
 }
@@ -55,9 +55,32 @@ input {
 }
 
 .app__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+}
+
+.app__content {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
+}
+
+.app__side {
+  width: 280px;
+  min-width: 0;
+}
+
+.app__side--collapsed {
+  width: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .app__equation {
@@ -409,12 +432,12 @@ input:focus-visible {
 
 /* History */
 
-.history__header {
+.history {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
+  /* As tall as the left column, never taller: the list scrolls instead. */
+  height: 0;
+  min-height: 100%;
 }
 
 .history__title {
@@ -422,19 +445,63 @@ input:focus-visible {
   font-size: 1.1rem;
 }
 
-.history__actions {
+.history__toggle {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
+  padding: 0.15rem 0.4rem;
+  margin: -0.15rem -0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.history__toggle:hover {
+  background: var(--page);
+}
+
+.history__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A small arrow: down when open, right when collapsed. */
+.history__chevron {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+.history--collapsed .history__chevron {
+  transform: translateX(-2px) rotate(45deg);
+}
+
+/* Collapsed, the side panel is a narrow strip with a vertical title. */
+.history--collapsed {
+  padding: 1rem 0.6rem;
+}
+
+.history--collapsed .history__toggle {
+  writing-mode: sideways-rl;
+  padding: 0.4rem 0.15rem;
+  margin: -0.4rem -0.15rem;
 }
 
 .history__list {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
+  overflow-y: auto;
 }
 
 .history__step {
@@ -445,6 +512,7 @@ input:focus-visible {
   padding: 0.5rem 0.75rem;
   border-left: 4px solid var(--line);
   border-radius: 0 8px 8px 0;
+  flex: none;
   overflow-x: auto;
 }
 
@@ -487,4 +555,34 @@ input:focus-visible {
 
 .history__step--current .history__result:hover {
   border-color: transparent;
+}
+
+/* Narrow screens: the history goes under the rest. */
+
+@media (max-width: 700px) {
+  .app__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app__side,
+  .app__side--collapsed {
+    width: auto;
+  }
+
+  .history,
+  .history--collapsed {
+    height: auto;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .history--collapsed .history__toggle {
+    writing-mode: horizontal-tb;
+    padding: 0.15rem 0.4rem;
+    margin: -0.15rem -0.4rem;
+  }
+
+  .history__list {
+    max-height: 60vh;
+  }
 }

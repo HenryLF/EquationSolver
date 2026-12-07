@@ -5,6 +5,7 @@ import { useSolver } from "../store";
 import Drawing from "./Drawing";
 import EquationForm from "./EquationForm";
 import History from "./History";
+import HistoryActions from "./HistoryActions";
 import KaTeX from "./KaTeX";
 import LanguageSwitch from "./LanguageSwitch";
 import OperationBar from "./OperationBar";
@@ -13,6 +14,7 @@ import StatusBanner from "./StatusBanner";
 export default function App() {
   const lang = useSolver((s) => s.lang);
   const steps = useSolver((s) => s.steps);
+  const historyOpen = useSolver((s) => s.historyOpen);
   const current = steps[steps.length - 1];
 
   useEffect(() => {
@@ -30,11 +32,16 @@ export default function App() {
         <EquationForm />
       ) : (
         <main class="app__main">
-          <KaTeX class="app__equation" tex={equationTex(current.equation)} />
-          <StatusBanner />
-          <Drawing />
-          <OperationBar />
-          <History />
+          <div class="app__content">
+            <KaTeX class="app__equation" tex={equationTex(current.equation)} />
+            <StatusBanner />
+            <Drawing />
+            <OperationBar />
+            <HistoryActions />
+          </div>
+          <div class={`app__side${historyOpen ? "" : " app__side--collapsed"}`}>
+            <History />
+          </div>
         </main>
       )}
     </div>

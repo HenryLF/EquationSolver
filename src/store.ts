@@ -8,6 +8,7 @@ interface SolverState {
   steps: Step[]; // empty until an equation is entered
   drawingMode: DrawingMode;
   lang: Lang;
+  historyOpen: boolean; // the history side panel, starts open
   start: (step: Step) => void;
   push: (step: Step) => void;
   undo: () => void;
@@ -15,12 +16,14 @@ interface SolverState {
   reset: () => void;
   setDrawingMode: (mode: DrawingMode) => void;
   setLang: (lang: Lang) => void;
+  toggleHistory: () => void;
 }
 
 export const useSolver = create<SolverState>()((set) => ({
   steps: [],
-  drawingMode: "scale",
+  drawingMode: "panels",
   lang: detectLang(),
+  historyOpen: true,
   start: (step) => set({ steps: [step] }),
   push: (step) => set((s) => ({ steps: [...s.steps, step] })),
   undo: () =>
@@ -33,6 +36,7 @@ export const useSolver = create<SolverState>()((set) => ({
     ),
   reset: () => set({ steps: [] }),
   setDrawingMode: (drawingMode) => set({ drawingMode }),
+  toggleHistory: () => set((s) => ({ historyOpen: !s.historyOpen })),
   setLang: (lang) => {
     try {
       localStorage.setItem(LANG_STORAGE_KEY, lang);
