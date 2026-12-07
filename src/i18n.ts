@@ -1,5 +1,5 @@
-import type { MathErrorCode } from "./math/errors";
 import type { Lang } from "./lang";
+import type { MathErrorCode } from "./math/errors";
 import { useSolver } from "./store";
 
 // Language detection lives in lang.ts, so that store.ts can use it without
@@ -49,7 +49,7 @@ export type MessageKey = keyof typeof en;
 
 //   is the non-breaking space French puts before ":" and "?".
 const fr: Record<MessageKey, string> = {
-  "app.title": "Résolveur d'équations",
+  "app.title": "Solveur d'équations",
   "lang.label": "Langue",
   "form.left": "Membre de gauche",
   "form.right": "Membre de droite",

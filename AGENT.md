@@ -535,7 +535,7 @@ Use these texts exactly. French puts a space before `:` and `?`. Write it as a n
 
 | Key | English | French |
 | --- | --- | --- |
-| `app.title` | Equation Solver | Résolveur d'équations |
+| `app.title` | Equation Solver | Solveur d'équations |
 | `lang.label` | Language | Langue |
 | `form.left` | Left side | Membre de gauche |
 | `form.right` | Right side | Membre de droite |
