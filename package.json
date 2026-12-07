@@ -1,0 +1,22 @@
+{
+  "name": "solver",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot ./src/index.html",
+    "build": "bun build ./src/index.html --outdir=dist --minify",
+    "preview": "bunx serve dist"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "preact": "^11.3.0",
+    "zustand": "^5.1.0"
+  }
+}

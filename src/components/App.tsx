@@ -1,0 +1,42 @@
+import { useEffect } from "preact/hooks";
+import { translate } from "../i18n";
+import { equationTex } from "../math/format";
+import { useSolver } from "../store";
+import Drawing from "./Drawing";
+import EquationForm from "./EquationForm";
+import History from "./History";
+import KaTeX from "./KaTeX";
+import LanguageSwitch from "./LanguageSwitch";
+import OperationBar from "./OperationBar";
+import StatusBanner from "./StatusBanner";
+
+export default function App() {
+  const lang = useSolver((s) => s.lang);
+  const steps = useSolver((s) => s.steps);
+  const current = steps[steps.length - 1];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = translate(lang, "app.title");
+  }, [lang]);
+
+  return (
+    <div class="app">
+      <header class="app__header">
+        <h1 class="app__title">{translate(lang, "app.title")}</h1>
+        <LanguageSwitch />
+      </header>
+      {current === undefined ? (
+        <EquationForm />
+      ) : (
+        <main class="app__main">
+          <KaTeX class="app__equation" tex={equationTex(current.equation)} />
+          <StatusBanner />
+          <Drawing />
+          <OperationBar />
+          <History />
+        </main>
+      )}
+    </div>
+  );
+}
