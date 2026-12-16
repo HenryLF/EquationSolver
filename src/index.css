@@ -195,6 +195,12 @@ input:focus-visible {
   background: var(--surface);
 }
 
+.form__random {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
 .form__equals {
   font-size: 1.4rem;
 }

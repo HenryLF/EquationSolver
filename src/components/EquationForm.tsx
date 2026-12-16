@@ -3,6 +3,7 @@ import { errorKey, useT } from "../i18n";
 import { firstStep } from "../math/equation";
 import { MathError } from "../math/errors";
 import { rawSideTex } from "../math/format";
+import { randomEquation } from "../math/random";
 import { useSolver } from "../store";
 import KaTeX from "./KaTeX";
 
@@ -21,6 +22,11 @@ export default function EquationForm() {
       if (!(err instanceof MathError)) throw err;
       setError(err);
     }
+  };
+
+  const startRandom = () => {
+    const r = randomEquation();
+    start(firstStep(r.left, r.right));
   };
 
   return (
@@ -57,6 +63,11 @@ export default function EquationForm() {
         />
         <button class="button button--primary" type="submit">
           {t("form.start")}
+        </button>
+      </div>
+      <div class="form__random">
+        <button class="button" type="button" onClick={startRandom}>
+          {t("form.random")}
         </button>
       </div>
       {(left.trim() !== "" || right.trim() !== "") && (

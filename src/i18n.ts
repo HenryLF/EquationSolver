@@ -12,6 +12,7 @@ const en = {
   "form.left": "Left side",
   "form.right": "Right side",
   "form.start": "Start",
+  "form.random": "Random equation",
   "status.solved": "Solved:",
   "status.identity": "Always true: every value of {variable} is a solution.",
   "status.contradiction": "Never true: this equation has no solution.",
@@ -54,6 +55,7 @@ const fr: Record<MessageKey, string> = {
   "form.left": "Membre de gauche",
   "form.right": "Membre de droite",
   "form.start": "Commencer",
+  "form.random": "Équation aléatoire",
   "status.solved": "Résolu :",
   "status.identity":
     "Toujours vrai : toute valeur de {variable} est solution.",
