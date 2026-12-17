@@ -1,8 +1,24 @@
 import { useEffect, useRef } from "preact/hooks";
+import { equationTex, operationTex } from "solver-math/equation";
 import { useT } from "../i18n";
-import { equationTex, operationTex } from "../math/format";
 import { useSolver } from "../store";
 import KaTeX from "./KaTeX";
+
+/** A curved arrow going down, bulging outwards. Mirrored for the right side. */
+function Arrow({ side }: { side: "left" | "right" }) {
+  return (
+    <svg
+      class={`history__arrow history__arrow--${side}`}
+      width="18"
+      height="48"
+      viewBox="0 0 18 48"
+      aria-hidden="true"
+    >
+      <path d="M15 3 C 2 12, 2 37, 13 44" />
+      <path d="M10.2 38.7 L13 44 L7 43.8" />
+    </svg>
+  );
+}
 
 export default function History() {
   const t = useT();
@@ -43,32 +59,45 @@ export default function History() {
       </h2>
       {open && (
         <ol class="history__list" id="history-list" ref={list}>
-          {steps.map((step, index) => (
-            <li
-              key={index}
-              class={`history__step${
-                index === last ? " history__step--current" : ""
-              }`}
-            >
-              {step.op && (
-                <KaTeX
-                  class="history__op"
-                  tex={operationTex(step.op, step.equation.variable)}
-                />
-              )}
-              {step.shownTex !== null && (
-                <KaTeX class="history__shown" tex={step.shownTex} />
-              )}
-              <button
-                class="history__result"
-                type="button"
-                aria-current={index === last ? "step" : undefined}
-                onClick={() => select(index)}
+          {steps.map((step, index) => {
+            const opTex =
+              step.op && operationTex(step.op, step.equation.variable);
+            return (
+              <li
+                key={index}
+                class={`history__step${
+                  index === last ? " history__step--current" : ""
+                }`}
               >
-                <KaTeX tex={equationTex(step.equation)} />
-              </button>
-            </li>
-          ))}
+                {/* The grey line before simplifying. For an operation it is
+                    flanked by the operation and an arrow coming down from
+                    the line above. */}
+                {opTex !== null && (
+                  <span class="history__op history__op--left">
+                    <KaTeX tex={opTex} />
+                    <Arrow side="left" />
+                  </span>
+                )}
+                {step.shownTex !== null && (
+                  <KaTeX class="history__shown" tex={step.shownTex} />
+                )}
+                {opTex !== null && (
+                  <span class="history__op history__op--right" aria-hidden="true">
+                    <Arrow side="right" />
+                    <KaTeX tex={opTex} />
+                  </span>
+                )}
+                <button
+                  class="history__result"
+                  type="button"
+                  aria-current={index === last ? "step" : undefined}
+                  onClick={() => select(index)}
+                >
+                  <KaTeX tex={equationTex(step.equation)} />
+                </button>
+              </li>
+            );
+          })}
         </ol>
       )}
     </aside>

@@ -1,7 +1,7 @@
 import { useT, type MessageKey } from "../i18n";
-import { equationText } from "../math/format";
-import { frac } from "../math/fraction";
-import { sideTokens, type Token } from "../math/tokens";
+import { equationText } from "solver-math/equation";
+import { frac } from "solver-math/fraction";
+import { sideTokens, type Token } from "solver-math/tokens";
 import { useSolver, type DrawingMode } from "../store";
 import PanelsDrawing from "./PanelsDrawing";
 import ScaleDrawing from "./ScaleDrawing";

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { detectLang, LANG_STORAGE_KEY, type Lang } from "./lang";
-import type { Step } from "./math/equation";
+import type { Step } from "solver-math/equation";
 
 export type DrawingMode = "scale" | "panels";
 

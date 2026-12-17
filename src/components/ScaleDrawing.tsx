@@ -1,4 +1,4 @@
-import type { Token } from "../math/tokens";
+import type { Token } from "solver-math/tokens";
 import TokenView from "./TokenView";
 
 interface ScaleDrawingProps {

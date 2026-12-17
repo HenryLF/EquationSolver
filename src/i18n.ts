@@ -1,5 +1,5 @@
 import type { Lang } from "./lang";
-import type { MathErrorCode } from "./math/errors";
+import type { MathErrorCode } from "solver-math/errors";
 import { useSolver } from "./store";
 
 // Language detection lives in lang.ts, so that store.ts can use it without

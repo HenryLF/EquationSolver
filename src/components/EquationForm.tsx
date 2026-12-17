@@ -1,9 +1,8 @@
 import { useState } from "preact/hooks";
 import { errorKey, useT } from "../i18n";
-import { firstStep } from "../math/equation";
-import { MathError } from "../math/errors";
-import { rawSideTex } from "../math/format";
-import { randomEquation } from "../math/random";
+import { firstStep, randomEquation } from "solver-math/equation";
+import { MathError } from "solver-math/errors";
+import { rawSideTex } from "solver-math/format";
 import { useSolver } from "../store";
 import KaTeX from "./KaTeX";
 

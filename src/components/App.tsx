@@ -1,6 +1,6 @@
 import { useEffect } from "preact/hooks";
 import { translate } from "../i18n";
-import { equationTex } from "../math/format";
+import { equationTex } from "solver-math/equation";
 import { useSolver } from "../store";
 import Drawing from "./Drawing";
 import EquationForm from "./EquationForm";

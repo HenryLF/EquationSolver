@@ -15,6 +15,7 @@
     "typescript": "^7"
   },
   "dependencies": {
+    "solver-math": "github:HenryLF/solver-math#v0.1.0",
     "katex": "^0.19.1",
     "preact": "^11.3.0",
     "zustand": "^5.1.0"

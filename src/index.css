@@ -35,7 +35,7 @@ input {
 /* Layout */
 
 .app {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 1rem;
 }
@@ -68,7 +68,7 @@ input {
 }
 
 .app__side {
-  width: 280px;
+  width: 400px;
   min-width: 0;
 }
 
@@ -507,19 +507,27 @@ input:focus-visible {
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
-  overflow-y: auto;
+  overflow: auto;
 }
 
+/* One line of the working. The operation that led to it is written on both
+   sides, each next to an arrow coming down from the line above. */
 .history__step {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  padding: 0.5rem 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 0.25rem 0.3rem;
+  padding: 0.5rem 0.5rem;
+  white-space: nowrap;
   border-left: 4px solid var(--line);
   border-radius: 0 8px 8px 0;
   flex: none;
-  overflow-x: auto;
+}
+
+/* Room for the arrows between this line and the one above. */
+.history__step + .history__step {
+  padding-top: 1rem;
 }
 
 .history__step--current {
@@ -528,21 +536,54 @@ input:focus-visible {
 }
 
 .history__op {
-  padding: 0 0.5rem;
-  border-radius: 999px;
-  background: var(--page);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
   color: var(--accent);
-  font-size: 0.9rem;
+  font-size: 0.7rem;
+  /* Takes no height, so the row is as tall as the grey line. Moved half-way
+     up to the line above: the arrow starts there and points at the grey line. */
+  height: 0;
+  transform: translateY(-24px);
+}
+
+.history__op--left {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.history__op--right {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.history__arrow {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.history__arrow--right {
+  transform: scaleX(-1);
 }
 
 .history__shown {
+  grid-column: 1 / -1;
   color: var(--muted);
   font-size: 0.85rem;
 }
 
+/* Between the two arrows. */
+.history__op + .history__shown {
+  grid-column: 2;
+}
+
 .history__result {
+  grid-column: 1 / -1;
   padding: 0.15rem 0.5rem;
-  margin-left: -0.5rem;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;

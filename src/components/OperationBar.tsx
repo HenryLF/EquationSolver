@@ -4,8 +4,8 @@ import {
   nextStep,
   parseOperation,
   type OperationKind,
-} from "../math/equation";
-import { MathError } from "../math/errors";
+} from "solver-math/equation";
+import { MathError } from "solver-math/errors";
 import { useSolver } from "../store";
 
 const KINDS: readonly {

@@ -1,5 +1,5 @@
-import { fractionText } from "../math/format";
-import type { Token } from "../math/tokens";
+import { fractionText } from "solver-math/format";
+import type { Token } from "solver-math/tokens";
 
 interface TokenViewProps {
   token: Token;

@@ -1,6 +1,6 @@
 import { useT } from "../i18n";
-import { getStatus } from "../math/equation";
-import { fractionTex } from "../math/format";
+import { getStatus } from "solver-math/equation";
+import { fractionTex } from "solver-math/format";
 import { useSolver } from "../store";
 import KaTeX from "./KaTeX";
 
